@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>b3trsurv — Verified Human Insights &amp; Instant Rewards</title>
+  <meta name="description" content="b3trsurv delivers hardware-verified human market research insights for enterprises and instant, frictionless rewards for everyday survey participants." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M32 8L52 19.5V27L32 15.5L16 24.8V39.2L12 41.5V19.5L32 8Z' fill='%2310B981'/%3E%3Cpath d='M52 30.5V44.5L32 56L15 46.2L19 43.9L32 51.4L48 42.2V32.8L52 30.5Z' fill='%23FFFFFF'/%3E%3Cpath d='M16 42L27 30L33 36L49 18L53 21.5L33.5 43.5L27 37L19.5 45.2L16 42Z' fill='%2310B981'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0B1120;
+      --bg-elevated: #0F172A;
+      --surface: #151F33;
+      --surface-hover: #1B2842;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(16, 185, 129, 0.38);
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-soft: #CBD5E1;
+      --emerald: #10B981;
+      --emerald-bright: #34D399;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --white: #FFFFFF;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.07), transparent 34%),
+        var(--bg);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .brand-wordmark {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .brand-wordmark .accent {
+      color: var(--emerald);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-tab.active {
+      color: #06281E;
+      background: var(--emerald);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--emerald-bright);
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.18s ease;
+    }
+
+    .header-cta:hover {
+      background: rgba(16, 185, 129, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .mobile-nav-strip {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 8px 14px;
+      overflow-x: auto;
+      gap: 6px;
+      scrollbar-width: none;
+    }
+
+    .mobile-nav-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.24s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Badges */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      border: 1px solid var(--border-strong);
+      color: var(--emerald-bright);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    h1 .highlight {
+      color: var(--emerald-bright);
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      font-size: clamp(1.02rem, 2vw, 1.18rem);
+      color: var(--text-soft);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 700px;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #05251B;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      border-radius: 10px;
+    }
+
+    /* Cards & Grids */
+    .hero-card {
+      background: linear-gradient(155deg, rgba(21, 31, 51, 0.96), rgba(15, 23, 42, 0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(26px, 4.5vw, 48px);
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-visual {
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .hero-emblem {
+      width: 112px;
+      height: 112px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--emerald-bright);
+      background: rgba(16, 185, 129, 0.1);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .metric-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--emerald-bright);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .metric-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--emerald-dim);
+      border: 1px solid var(--border-strong);
+      color: var(--emerald-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    /* Segmented Controls (Use Case & How It Works) */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+
+    .seg-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--emerald);
+      color: #05251B;
+    }
+
+    .sub-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .sub-panel.active {
+      display: block;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .check-icon {
+      color: var(--emerald-bright);
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Architecture Flow */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .flow-step {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease;
+    }
+
+    .flow-step:hover {
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .flow-step.active {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.1);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      margin-bottom: 8px;
+    }
+
+    .flow-detail {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .flow-detail-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald-bright);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    /* Roadmap */
+    .roadmap-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .phase-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .phase-tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-live {
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .badge-next {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-planned {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+    }
+
+    /* Whitepaper */
+    .wp-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+
+    .wp-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .wp-toc {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .wp-toc-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald-bright);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .wp-toc-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+
+    .wp-toc-link {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .wp-toc-link:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .mobile-toc-details {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .mobile-toc-details summary {
+      font-weight: 700;
+      color: var(--emerald-bright);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .wp-body {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: clamp(22px, 4vw, 38px);
+      display: grid;
+      gap: 28px;
+    }
+
+    .wp-section {
+      scroll-margin-top: 96px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wp-section:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .wp-section p {
+      color: var(--text-soft);
+      margin-top: 10px;
+      font-size: 0.97rem;
+    }
+
+    .wp-callout {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+      border-radius: 0 10px 10px 0;
+      color: var(--text-soft);
+      font-size: 0.92rem;
+    }
+
+    /* Contact Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .email-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0 18px;
+      word-break: break-all;
+    }
+
+    .email-pill code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      color: var(--emerald-bright);
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--emerald);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--emerald);
+      color: #05251B;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.92);
+      padding: 28px 20px;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a:hover {
+      color: var(--emerald-bright);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .wp-layout,
+      .contact-grid,
+      .phase-card {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-strip,
+      .flow-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .wp-toc {
+        display: none;
+      }
+
+      .mobile-toc-details {
+        display: block;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-tabs {
+        display: none;
+      }
+
+      .mobile-nav-strip {
+        display: flex;
+      }
+
+      .grid-2,
+      .metrics-strip,
+      .flow-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .header-cta span {
+        display: none;
+      }
+    }
+
+    /* Print Styling for Whitepaper */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+      }
+      .site-header,
+      .mobile-nav-strip,
+      .wp-toolbar,
+      .wp-toc,
+      .mobile-toc-details,
+      footer,
+      .toast {
+        display: none !important;
+      }
+      .tab-panel {
+        display: none !important;
+      }
+      #whitepaper {
+        display: block !important;
+      }
+      .wp-layout {
+        display: block !important;
+      }
+      .wp-body {
+        background: #FFFFFF !important;
+        border: none !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+      .wp-section p,
+      .wp-callout,
+      h2,
+      h3 {
+        color: #111827 !important;
+      }
+      .wp-callout {
+        background: #F1F5F9 !important;
+        border-left-color: #059669 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#general" class="brand" data-tab-link="general" aria-label="b3trsurv Home">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 6L54 18.7V26.2L32 13.5L15 23.3V39.5L10 42.4V18.7L32 6Z" fill="#10B981"/>
+          <path d="M54 30.2V45.3L32 58L14 47.6L19 44.7L32 52.2L49 42.4V33.1L54 30.2Z" fill="#FFFFFF"/>
+          <path d="M14.5 43.2L26.5 29.8L33 36.3L50.5 16.8L55 20.8L33.5 44.8L26.5 37.8L18.8 46.8L14.5 43.2Z" fill="#10B981"/>
+        </svg>
+        <span class="brand-wordmark"><span class="accent">b3tr</span>surv</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <a href="#general" class="nav-tab active" data-tab-link="general">General</a>
+        <a href="#use-case" class="nav-tab" data-tab-link="use-case">Use Case</a>
+        <a href="#how-it-works" class="nav-tab" data-tab-link="how-it-works">How It Works</a>
+        <a href="#roadmap" class="nav-tab" data-tab-link="roadmap">Roadmap</a>
+        <a href="#whitepaper" class="nav-tab" data-tab-link="whitepaper">Whitepaper</a>
+        <a href="#contact" class="nav-tab" data-tab-link="contact">Contact</a>
+      </nav>
+
+      <a href="https://b3trsurv.ai.studio" target="_blank" rel="noopener noreferrer" class="header-cta">
+        Launch App <span>&rarr;</span>
+      </a>
+    </div>
+
+    <nav class="mobile-nav-strip" aria-label="Mobile Navigation">
+      <a href="#general" class="nav-tab active" data-tab-link="general">General</a>
+      <a href="#use-case" class="nav-tab" data-tab-link="use-case">Use Case</a>
+      <a href="#how-it-works" class="nav-tab" data-tab-link="how-it-works">How It Works</a>
+      <a href="#roadmap" class="nav-tab" data-tab-link="roadmap">Roadmap</a>
+      <a href="#whitepaper" class="nav-tab" data-tab-link="whitepaper">Whitepaper</a>
+      <a href="#contact" class="nav-tab" data-tab-link="contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== 1. GENERAL ==================== -->
+    <section id="general" class="tab-panel active" aria-labelledby="general-heading">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Verified Human Insights &amp; Instant Rewards</div>
+            <h1 id="general-heading">Real human survey data. <span class="highlight">Zero bot noise.</span> Instant rewards.</h1>
+            <p class="lead">
+              <strong>b3trsurv</strong> pairs biometric device verification with an ultra-simple survey reward wall—giving brands audit-ready human insights while rewarding real participants in seconds without passwords, complex signups, or payout delays.
+            </p>
+            <div class="btn-row">
+              <a href="https://b3trsurv.ai.studio" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Consumer App &rarr;</a>
+              <a href="https://b3trsurv.ai.studio/business" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Open Enterprise Portal</a>
+              <a href="#whitepaper" class="btn btn-secondary" data-tab-link="whitepaper">Read Whitepaper</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <svg class="hero-emblem" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="b3trsurv Verified Block Emblem">
+              <path d="M60 10L102 34.2V48.5L60 24.3L28 42.8V73.5L18 79.3V34.2L60 10Z" fill="#10B981"/>
+              <path d="M102 56.5V85.8L60 110L26 90.4L36 84.6L60 98.5L92 80V62.3L102 56.5Z" fill="#FFFFFF"/>
+              <path d="M27 81L49.5 55.8L61.5 67.8L95 31L103.5 38.5L62.5 83.8L49.5 70.8L35 87.8L27 81Z" fill="#10B981"/>
+            </svg>
+            <div class="status-pill"><span class="eyebrow-dot"></span> Live Public Demo Active</div>
+            <p style="font-size:0.88rem; color:var(--text-muted);">
+              Biometric passkey authentication, hardened security controls, and clean enterprise reporting at <strong style="color:var(--text);">b3trsurv.ai.studio</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <div class="metric-val">100%</div>
+          <div class="metric-label">Biometric Passkey Gated</div>
+          <div class="metric-sub">Hardware-level mobile fingerprint / Face ID verification stops survey farms.</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">&lt; 5 sec</div>
+          <div class="metric-label">Instant Cash-Out Flow</div>
+          <div class="metric-sub">Verified completions unlock immediate reward settlement with zero friction.</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">SHA-256</div>
+          <div class="metric-label">Tamper-Evident Audit Trail</div>
+          <div class="metric-sub">Every accepted completion carries a verifiable timestamped integrity proof.</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">Zero</div>
+          <div class="metric-label">Enterprise Onboarding Friction</div>
+          <div class="metric-sub">Clean B2B study dashboard designed for insights teams, not engineers.</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-badge">01</div>
+          <h3>Built to Kill Bot Farms</h3>
+          <p>Traditional survey panels lose 25–40% of responses to automated scripts and duplicate accounts. b3trsurv binds every payout session to hardware-backed passkeys and server-side concurrency locks.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">02</div>
+          <h3>Invisible Infrastructure</h3>
+          <p>Participants just answer surveys and cash out. Research teams fund studies and download verified datasets. All cryptographic provenance and settlement rails run quietly in the background.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">03</div>
+          <h3>Supply-Partner Ready</h3>
+          <p>Native HMAC-SHA256 signed callback endpoints integrate cleanly with enterprise market research supply networks like PureSpectrum and Cint for day-one global study liquidity.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. USE CASE ==================== -->
+    <section id="use-case" class="tab-panel" aria-labelledby="use-case-heading">
+      <div class="section-header">
+        <div class="eyebrow">Tailored Value</div>
+        <h2 id="use-case-heading">One verification platform. Three distinct audiences.</h2>
+        <p>Switch perspectives below to see how b3trsurv solves real pain points for research buyers, everyday respondents, and ecosystem supply partners.</p>
+      </div>
+
+      <div class="segmented" role="tablist" aria-label="Audience Use Cases">
+        <button class="seg-btn active" data-seg="uc" data-target="uc-brands" role="tab" aria-selected="true">For Brands &amp; Researchers</button>
+        <button class="seg-btn" data-seg="uc" data-target="uc-users" role="tab" aria-selected="false">For Survey Participants</button>
+        <button class="seg-btn" data-seg="uc" data-target="uc-partners" role="tab" aria-selected="false">For Supply &amp; Tech Partners</button>
+      </div>
+
+      <!-- Audience 1: Brands & Researchers (STRICTLY ZERO CRYPTO JARGON) -->
+      <div id="uc-brands" class="sub-panel active">
+        <div class="grid-2">
+          <div class="card">
+            <div class="eyebrow" style="margin-bottom:12px;">Enterprise Insights Portal</div>
+            <h3>Clean human data you can defend in the boardroom</h3>
+            <p>Stop paying for recycled panelist clicks and automated survey scripts. b3trsurv verifies real mobile human identity before a single reward clears—giving insights teams higher completion quality and audit-ready proof of respondent authenticity.</p>
+            <ul class="check-list">
+              <li><span class="check-icon">&#10003;</span><span><strong>Hardware-verified respondents:</strong> Device biometric authentication prevents multi-accounting and bot rings.</span></li>
+              <li><span class="check-icon">&#10003;</span><span><strong>Predictable USD study funding:</strong> Launch targeted campaigns with clear per-complete pricing and strict budget controls.</span></li>
+              <li><span class="check-icon">&#10003;</span><span><strong>Audit-ready exports:</strong> Receive structured response datasets and verification certificates ready for BigQuery, BI dashboards, or CSV review.</span></li>
+              <li><span class="check-icon">&#10003;</span><span><strong>Zero technical overhead:</strong> Familiar self-serve enterprise interface built specifically for market research and consumer insights teams.</span></li>
+            </ul>
+            <a href="https://b3trsurv.ai.studio/business" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore Enterprise Portal &rarr;</a>
+          </div>
+
+          <div class="card">
+            <h3>High-Impact Research Scenarios</h3>
+            <div style="display:grid; gap:14px; margin-top:14px;">
+              <div style="padding:14px; background:var(--bg-elevated); border-radius:12px; border:1px solid var(--border);">
+                <strong style="display:block; margin-bottom:4px;">Consumer Brand Tracking</strong>
+                <p>Measure real brand lift, ad recall, and sentiment across verified US mobile consumers without automated click-farm distortion.</p>
+              </div>
+              <div style="padding:14px; background:var(--bg-elevated); border-radius:12px; border:1px solid var(--border);">
+                <strong style="display:block; margin-bottom:4px;">Product &amp; Concept Testing</strong>
+                <p>Validate pricing tiers, packaging options, and feature priorities in hours instead of waiting weeks for manual data scrubbing.</p>
+              </div>
+              <div style="padding:14px; background:var(--bg-elevated); border-radius:12px; border:1px solid var(--border);">
+                <strong style="display:block; margin-bottom:4px;">High-Compliance Opinion Research</strong>
+                <p>Attach immutable completion timestamps and authenticity certificates to sensitive research deliverables for clients and regulators.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audience 2: Survey Participants -->
+      <div id="uc-users" class="sub-panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="eyebrow" style="margin-bottom:12px;">Consumer Reward Wall</div>
+            <h3>Answer quick studies. Cash out in seconds.</h3>
+            <p>No confusing points math, no 30-day payout holds, and no complex setup. Sign in once with your phone's fingerprint or Face ID, pick short high-paying surveys, and unlock instant rewards.</p>
+            <ul class="check-list">
+              <li><span class="check-icon">&#10003;</span><span><strong>One-tap passkey login:</strong> Use your phone's built-in biometric lock—zero passwords or recovery phrases to memorize.</span></li>
+              <li><span class="check-icon">&#10003;</span><span><strong>Transparent dollar values:</strong> See exact estimated time and payout amount before starting any survey.</span></li>
+              <li><span class="check-icon">&#10003;</span><span><strong>Instant settlement:</strong> Verified completions credit immediately with protected cash-out security.</span></li>
+              <li><span class="check-icon">&#10003;</span><span><strong>Mobile-first experience:</strong> Fast, lightweight interface designed for completing studies anywhere in 2–5 minutes.</span></li>
+            </ul>
+            <a href="https://b3trsurv.ai.studio" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Try the Survey Wall &rarr;</a>
+          </div>
+
+          <div class="card">
+            <h3>Why Participants Switch to b3trsurv</h3>
+            <div style="display:grid; gap:14px; margin-top:14px;">
+              <div style="padding:14px; background:var(--bg-elevated); border-radius:12px; border:1px solid var(--border);">
+                <strong style="display:block; margin-bottom:4px;">No High Minimum Threshold Traps</strong>
+                <p>Traditional panels lock rewards behind steep thresholds so users abandon balances. b3trsurv is engineered for low-cost micropayouts.</p>
+              </div>
+              <div style="padding:14px; background:var(--bg-elevated); border-radius:12px; border:1px solid var(--border);">
+                <strong style="display:block; margin-bottom:4px;">Privacy-Respecting Verification</strong>
+                <p>Biometric checks stay on your device via WebAuthn standards—your fingerprint never leaves your phone.</p>
+              </div>
+              <div style="padding:14px; background:var(--bg-elevated); border-radius:12px; border:1px solid var(--border);">
+                <strong style="display:block; margin-bottom:4px;">Fairer Payout Share</strong>
+                <p>Eliminating fraudulent traffic allows more of every research budget to flow directly to genuine human respondents.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audience 3: Supply & Ecosystem Partners -->
+      <div id="uc-partners" class="sub-panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="eyebrow" style="margin-bottom:12px;">Supply &amp; Multi-Chain Adapters</div>
+            <h3>Pluggable provenance &amp; enterprise supply webhooks</h3>
+            <p>b3trsurv separates core application logic from network-specific settlement through a single-core pluggable adapter architecture—making it seamless to anchor survey provenance and route verified demand.</p>
+            <ul class="check-list">
+              <li><span class="check-icon">&#10003;</span><span><strong>PureSpectrum &amp; Cint ready:</strong> Production-hardened HMAC-SHA256 webhook verification with replay and oracle protections.</span></li>
+              <li><span class="check-icon">&#10003;</span><span><strong>Pluggable chain adapters:</strong> Standardized interface supporting Base Sepolia/Mainnet, Polygon, Arbitrum, Sui sponsored proofs, and Stellar settlement.</span></li>
+              <li><span class="check-icon">&#10003;</span><span><strong>Sponsored gasless UX:</strong> Strict Move target allowlists, per-user rate limits, and fee-bump caps keep user transactions completely invisible.</span></li>
+              <li><span class="check-icon">&#10003;</span><span><strong>Safe mock-by-default runtime:</strong> Automated dry-run guards prevent unintended live settlement until environment credentials are explicitly activated.</span></li>
+            </ul>
+            <a href="#contact" class="btn btn-primary" data-tab-link="contact">Discuss a Partnership &rarr;</a>
+          </div>
+
+          <div class="card">
+            <h3>Partner Integration Highlights</h3>
+            <div style="display:grid; gap:14px; margin-top:14px;">
+              <div style="padding:14px; background:var(--bg-elevated); border-radius:12px; border:1px solid var(--border);">
+                <strong style="display:block; margin-bottom:4px;">Survey Supply Marketplaces</strong>
+                <p>Connect existing panel supply via verified callback webhooks while boosting respondent reconciliation rates and lowering rejection chargebacks.</p>
+              </div>
+              <div style="padding:14px; background:var(--bg-elevated); border-radius:12px; border:1px solid var(--border);">
+                <strong style="display:block; margin-bottom:4px;">Ecosystem Grants &amp; Builders</strong>
+                <p>Real-world consumer transaction volume anchored by genuine commercial market research spend rather than speculative loops.</p>
+              </div>
+              <div style="padding:14px; background:var(--bg-elevated); border-radius:12px; border:1px solid var(--border);">
+                <strong style="display:block; margin-bottom:4px;">Data Warehouse Pipelines</strong>
+                <p>Clean separation between off-chain survey response payloads in Google BigQuery and lightweight SHA-256 verification proofs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. HOW IT WORKS ==================== -->
+    <section id="how-it-works" class="tab-panel" aria-labelledby="how-heading">
+      <div class="section-header">
+        <div class="eyebrow">Dual-Track Architecture</div>
+        <h2 id="how-heading">Simple on the surface. Cryptographically verified underneath.</h2>
+        <p>Toggle between the everyday user experience and the underlying verification engine, then tap any step to inspect how it works.</p>
+      </div>
+
+      <div class="segmented" role="tablist" aria-label="Architecture Track">
+        <button class="seg-btn active" data-track="experience" role="tab" aria-selected="true">Participant &amp; Brand Experience</button>
+        <button class="seg-btn" data-track="engine" role="tab" aria-selected="false">Under-the-Hood Verification Engine</button>
+      </div>
+
+      <div class="flow-steps" id="flow-steps-container">
+        <button class="flow-step active" data-step="0">
+          <span class="step-num">Step 01</span>
+          <h3 class="step-title">Biometric Sign-In</h3>
+          <p class="step-short" style="font-size:0.86rem; color:var(--text-muted);">One-tap fingerprint or Face ID session start.</p>
+        </button>
+        <button class="flow-step" data-step="1">
+          <span class="step-num">Step 02</span>
+          <h3 class="step-title">Verified Study Match</h3>
+          <p class="step-short" style="font-size:0.86rem; color:var(--text-muted);">Complete an active brand or partner survey.</p>
+        </button>
+        <button class="flow-step" data-step="2">
+          <span class="step-num">Step 03</span>
+          <h3 class="step-title">Integrity Proofing</h3>
+          <p class="step-short" style="font-size:0.86rem; color:var(--text-muted);">Response is validated and sealed automatically.</p>
+        </button>
+        <button class="flow-step" data-step="3">
+          <span class="step-num">Step 04</span>
+          <h3 class="step-title">Instant Settlement</h3>
+          <p class="step-short" style="font-size:0.86rem; color:var(--text-muted);">Reward credits immediately; dataset updates.</p>
+        </button>
+      </div>
+
+      <div class="flow-detail" id="flow-detail-box">
+        <div class="flow-detail-tag" id="detail-tag">Step 01 &bull; Participant &amp; Brand Experience</div>
+        <h3 id="detail-title" style="font-size:1.3rem; margin-bottom:10px;">Hardware Passkey Onboarding in Under 5 Seconds</h3>
+        <p id="detail-body" style="color:var(--text-soft); max-width:820px;">
+          Participants open b3trsurv on their phone and authenticate with their device's native fingerprint or Face ID. There are no passwords to create, no apps to install, and no seed phrases—yet every session is cryptographically bound to a real physical device.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ROADMAP ==================== -->
+    <section id="roadmap" class="tab-panel" aria-labelledby="roadmap-heading">
+      <div class="section-header">
+        <div class="eyebrow">Execution Plan</div>
+        <h2 id="roadmap-heading">Product &amp; Infrastructure Roadmap</h2>
+        <p>Focused, milestone-driven rollout moving from our security-hardened live demo to verifiable testnet provenance, paid supply integrations, and multi-network enterprise scale.</p>
+      </div>
+
+      <div class="roadmap-list">
+        <div class="phase-card">
+          <div class="phase-meta">
+            <span class="phase-tag">Phase 01</span>
+            <span class="badge badge-live">Live Now</span>
+          </div>
+          <div>
+            <h3>Hardened Core Platform &amp; Public Launch</h3>
+            <p style="color:var(--text-muted); margin-bottom:12px;">Live deployment of the consumer reward wall, zero-jargon enterprise portal, and official project hub.</p>
+            <ul class="check-list" style="margin:0;">
+              <li><span class="check-icon">&#10003;</span><span>Published hardened app to Google Cloud Run at <strong>b3trsurv.ai.studio</strong> with 45/45 automated tests passing and 0 dependency vulnerabilities.</span></li>
+              <li><span class="check-icon">&#10003;</span><span>Enforced passkey-gated cash-out, keyed concurrency mutex locks, HMAC-SHA256 webhook verification, and safe mock-mode defaults.</span></li>
+              <li><span class="check-icon">&#10003;</span><span>Launched public GitHub Pages portal with interactive architecture guide, roadmap, and printable whitepaper.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-meta">
+            <span class="phase-tag">Phase 02</span>
+            <span class="badge badge-next">Up Next</span>
+          </div>
+          <div>
+            <h3>Base Sepolia Provenance &amp; First Paid Supply</h3>
+            <p style="color:var(--text-muted); margin-bottom:12px;">Activating live on-chain completion proofs and onboarding day-one paid survey inventory.</p>
+            <ul class="check-list" style="margin:0;">
+              <li><span class="check-icon">&#8594;</span><span>Deploy <code>B3trSurvProvenance.sol</code> to Base Sepolia and verify contract source publicly on BaseScan.</span></li>
+              <li><span class="check-icon">&#8594;</span><span>Integrate Base Builder Codes for transparent attribution and submit Base Builder Grant application.</span></li>
+              <li><span class="check-icon">&#8594;</span><span>Activate PureSpectrum and Cint supply partner webhook callbacks for live paid survey completions.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-meta">
+            <span class="phase-tag">Phase 03</span>
+            <span class="badge badge-planned">Planned</span>
+          </div>
+          <div>
+            <h3>Multi-Network Adapters &amp; Enterprise Analytics</h3>
+            <p style="color:var(--text-muted); margin-bottom:12px;">Expanding the pluggable adapter layer and automated analytics warehouse pipelines.</p>
+            <ul class="check-list" style="margin:0;">
+              <li><span class="check-icon">&#8594;</span><span>Activate Polygon, Arbitrum, Sui sponsored-transaction proofs, and Stellar low-fee payout adapters via the unified chain router.</span></li>
+              <li><span class="check-icon">&#8594;</span><span>Connect live Google BigQuery ingestion pipelines for real-time enterprise study dashboards and downloadable audit bundles.</span></li>
+              <li><span class="check-icon">&#8594;</span><span>Introduce automated anomaly scoring and respondent reputation tiers to further elevate panel quality.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-meta">
+            <span class="phase-tag">Phase 04</span>
+            <span class="badge badge-planned">Planned</span>
+          </div>
+          <div>
+            <h3>Global Mainnet Settlement &amp; Self-Serve B2B Scale</h3>
+            <p style="color:var(--text-muted); margin-bottom:12px;">Production rollout for global brands, agencies, and high-volume respondent markets.</p>
+            <ul class="check-list" style="margin:0;">
+              <li><span class="check-icon">&#8594;</span><span>Mainnet production settlement with automated treasury controls, compliance monitoring, and multi-region payout rails.</span></li>
+              <li><span class="check-icon">&#8594;</span><span>Self-serve enterprise campaign builder with custom audience quotas, API webhooks, and SLA-backed verification guarantees.</span></li>
+              <li><span class="check-icon">&#8594;</span><span>Strategic partnerships with global market research associations and institutional insights buyers.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. WHITEPAPER ==================== -->
+    <section id="whitepaper" class="tab-panel" aria-labelledby="wp-heading">
+      <div class="wp-toolbar">
+        <div>
+          <strong style="display:block; font-size:1.05rem;">b3trsurv Technical &amp; Product Whitepaper</strong>
+          <span style="font-size:0.84rem; color:var(--text-muted);">Version 1.1 &bull; Verified Human Insights &amp; Instant Rewards Architecture</span>
+        </div>
+        <button class="btn btn-primary btn-sm" id="print-wp-btn" type="button">Print / Save as PDF</button>
+      </div>
+
+      <details class="mobile-toc-details">
+        <summary>Table of Contents (7 Sections) <span>&#9662;</span></summary>
+        <ul class="wp-toc-list" style="margin-top:12px;">
+          <li><a class="wp-toc-link" href="#wp-1">1. Executive Summary</a></li>
+          <li><a class="wp-toc-link" href="#wp-2">2. The Data Quality Crisis</a></li>
+          <li><a class="wp-toc-link" href="#wp-3">3. Frictionless Biometric Verification</a></li>
+          <li><a class="wp-toc-link" href="#wp-4">4. Dual-Layer Architecture</a></li>
+          <li><a class="wp-toc-link" href="#wp-5">5. Supply &amp; Enterprise Integration</a></li>
+          <li><a class="wp-toc-link" href="#wp-6">6. Security &amp; Anti-Abuse Controls</a></li>
+          <li><a class="wp-toc-link" href="#wp-7">7. Multi-Network Rollout</a></li>
+        </ul>
+      </details>
+
+      <div class="wp-layout">
+        <aside class="wp-toc" aria-label="Whitepaper Table of Contents">
+          <div class="wp-toc-title">Contents</div>
+          <ul class="wp-toc-list">
+            <li><a class="wp-toc-link" href="#wp-1">1. Executive Summary</a></li>
+            <li><a class="wp-toc-link" href="#wp-2">2. The Data Quality Crisis</a></li>
+            <li><a class="wp-toc-link" href="#wp-3">3. Frictionless Biometric Verification</a></li>
+            <li><a class="wp-toc-link" href="#wp-4">4. Dual-Layer Architecture</a></li>
+            <li><a class="wp-toc-link" href="#wp-5">5. Supply &amp; Enterprise Integration</a></li>
+            <li><a class="wp-toc-link" href="#wp-6">6. Security &amp; Anti-Abuse Controls</a></li>
+            <li><a class="wp-toc-link" href="#wp-7">7. Multi-Network Rollout</a></li>
+          </ul>
+        </aside>
+
+        <article class="wp-body" id="wp-heading">
+          <div class="wp-section" id="wp-1">
+            <h3>1. Executive Summary</h3>
+            <p>
+              The global market research and consumer insights industry depends on accurate human feedback, yet online survey panels face unprecedented erosion from automated scripts, duplicate accounts, and click farms. At the same time, genuine survey respondents suffer from opaque point systems, high withdrawal minimums, and slow payout cycles.
+            </p>
+            <p>
+              <strong>b3trsurv</strong> solves both sides of this broken marketplace by uniting hardware-backed mobile passkey authentication, instant automated micropayouts, and cryptographic completion provenance inside a familiar, zero-friction user interface. Brands receive cleaner, auditable human data; respondents receive immediate rewards.
+            </p>
+          </div>
+
+          <div class="wp-section" id="wp-2">
+            <h3>2. The Data Quality Crisis in Market Research</h3>
+            <p>
+              Legacy panel aggregators rely primarily on IP heuristics, basic CAPTCHAs, and post-hoc attention checks to detect fraud. Modern automated tooling bypasses these controls easily, forcing research teams to discard large fractions of collected responses and inflating effective cost-per-complete.
+            </p>
+            <div class="wp-callout">
+              <strong>Core Thesis:</strong> Data quality cannot be patched solely after data collection. Respondent authenticity must be cryptographically attested at the session and payout boundary—making automated farming economically unviable before rewards ever clear.
+            </div>
+          </div>
+
+          <div class="wp-section" id="wp-3">
+            <h3>3. Frictionless Biometric Human Verification</h3>
+            <p>
+              b3trsurv uses WebAuthn / Passkey standards built natively into modern smartphones. Rather than asking users to upload invasive identity documents or manage complex credentials, participants authenticate with their device's secure enclave via fingerprint or Face ID.
+            </p>
+            <p>
+              Biometric templates never leave the user's device. The backend receives only a cryptographic assertion tied to the registered hardware credential, gating reward redemptions behind a verified passkey Bearer session.
+            </p>
+          </div>
+
+          <div class="wp-section" id="wp-4">
+            <h3>4. Dual-Layer Verification &amp; Audit Architecture</h3>
+            <p>
+              To preserve respondent privacy while maintaining enterprise auditability, b3trsurv cleanly separates raw survey payloads from immutable verification proofs:
+            </p>
+            <p>
+              <strong>Off-Chain Analytical Layer:</strong> Structured survey responses, campaign metadata, and enterprise reports live in secure cloud infrastructure (Google Cloud Run &amp; BigQuery), keeping personally identifiable information out of public ledgers and enabling rapid SQL/BI analytics.
+            </p>
+            <p>
+              <strong>On-Chain Provenance &amp; Settlement Layer:</strong> Each validated completion generates a deterministic SHA-256 digest anchored through a pluggable chain adapter layer (beginning with <code>B3trSurvProvenance.sol</code> on Base Sepolia and expanding across Polygon, Arbitrum, Sui, and Stellar). Enterprises can independently verify that a dataset's completion count and timestamps have never been altered.
+            </p>
+          </div>
+
+          <div class="wp-section" id="wp-5">
+            <h3>5. Supply Partner &amp; Enterprise Integration Model</h3>
+            <p>
+              To bootstrap day-one study inventory without waiting for isolated direct sales, b3trsurv implements standardized server-to-server webhook integrations compatible with major research marketplaces including PureSpectrum and Cint.
+            </p>
+            <p>
+              Alongside supply partner liquidity, the dedicated <code>/business</code> portal gives direct brand clients a clean, jargon-free workflow to fund studies, monitor verified completion rates, and export audit-ready insights.
+            </p>
+          </div>
+
+          <div class="wp-section" id="wp-6">
+            <h3>6. Security, Privacy &amp; Anti-Abuse Controls</h3>
+            <p>
+              Security is engineered directly into the API runtime and deployment pipeline:
+            </p>
+            <ul class="check-list" style="margin-top:12px; margin-bottom:0;">
+              <li><span class="check-icon">&#10003;</span><span><strong>Strict Passkey Enforcement:</strong> Cash-out and sponsored verification endpoints require valid passkey session tokens (HTTP 401 on missing/invalid sessions) with zero demo-user fallbacks.</span></li>
+              <li><span class="check-icon">&#10003;</span><span><strong>Concurrency &amp; Rate Limits:</strong> Per-user keyed mutex locks prevent parallel double-spend race conditions on survey submission and payouts, paired with per-IP rate limiting and strict deposit bounds.</span></li>
+              <li><span class="check-icon">&#10003;</span><span><strong>Webhook Integrity:</strong> Partner callbacks enforce HMAC-SHA256 verification in production and suppress any test signature generators to prevent signing-oracle exploits.</span></li>
+              <li><span class="check-icon">&#10003;</span><span><strong>Zero Client Secret Exposure:</strong> All API keys and signer configurations remain strictly server-side, verified through automated compiled-bundle scans before deployment.</span></li>
+            </ul>
+          </div>
+
+          <div class="wp-section" id="wp-7">
+            <h3>7. Multi-Network Rollout &amp; Governance</h3>
+            <p>
+              b3trsurv utilizes a <em>Single Core + Pluggable Chain Adapter</em> design so the platform is never locked to a single settlement network. The deployment sequence begins with a safe mock-mode public demo on Cloud Run, progresses to verified Base Sepolia provenance with Base Builder Codes attribution, and expands modularly across low-fee EVM, Sui, and Stellar networks as enterprise volume scales.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT ==================== -->
+    <section id="contact" class="tab-panel" aria-labelledby="contact-heading">
+      <div class="section-header">
+        <div class="eyebrow">Get In Touch</div>
+        <h2 id="contact-heading">Partner with b3trsurv</h2>
+        <p>Reach out for enterprise research pilots, survey supply integrations, ecosystem grants, or general questions.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card">
+          <h3>Direct Contact Hub</h3>
+          <p>All inquiries go directly to the founder and core team.</p>
+
+          <div class="email-pill">
+            <code id="official-email">b3tr.surv.official@gmail.com</code>
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">Copy</button>
+          </div>
+
+          <div style="display:grid; gap:10px; margin-bottom:20px;">
+            <a href="mailto:b3tr.surv.official@gmail.com?subject=Enterprise%20Research%20Pilot%20%E2%80%94%20b3trsurv" class="btn btn-secondary" style="justify-content:space-between;">
+              <span>Enterprise Study Pilots</span>
+              <span style="color:var(--emerald-bright);">&rarr;</span>
+            </a>
+            <a href="mailto:b3tr.surv.official@gmail.com?subject=Supply%20%26%20Grant%20Partnership%20%E2%80%94%20b3trsurv" class="btn btn-secondary" style="justify-content:space-between;">
+              <span>Supply &amp; Ecosystem Partnerships</span>
+              <span style="color:var(--emerald-bright);">&rarr;</span>
+            </a>
+            <a href="https://b3trsurv.ai.studio" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="justify-content:space-between;">
+              <span>Live Interactive Demo</span>
+              <span style="color:var(--emerald-bright);">b3trsurv.ai.studio &nearr;</span>
+            </a>
+          </div>
+
+          <p style="font-size:0.84rem; color:var(--text-muted);">
+            Hosted statically on GitHub Pages for maximum uptime and zero third-party tracking.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Inquiry Composer</h3>
+          <p style="margin-bottom:16px;">Draft your message below to open it pre-filled in your email app or copy it to your clipboard in one tap.</p>
+
+          <form id="contact-form">
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group">
+                <label for="c-name">Your Name</label>
+                <input id="c-name" type="text" class="form-control" placeholder="Alex Morgan" required />
+              </div>
+              <div class="form-group">
+                <label for="c-org">Company / Organization</label>
+                <input id="c-org" type="text" class="form-control" placeholder="Insights Co. (Optional)" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="c-topic">Topic</label>
+              <select id="c-topic" class="form-control">
+                <option value="Enterprise Research Pilot">Enterprise Research Pilot</option>
+                <option value="Survey Supply Integration">Survey Supply Integration (PureSpectrum / Cint / Other)</option>
+                <option value="Ecosystem Grant / Technical Partnership">Ecosystem Grant / Technical Partnership</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="c-msg">Message</label>
+              <textarea id="c-msg" class="form-control" placeholder="Tell us about your research goals, timeline, or partnership idea..." required></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Open in Email App &rarr;</button>
+              <button type="button" class="btn btn-secondary" id="copy-inquiry-btn">Copy Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="brand-wordmark" style="font-size:1.05rem;"><span class="accent">b3tr</span>surv</span>
+        <span>&bull; Verified Human Insights &amp; Instant Rewards</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://b3trsurv.ai.studio" target="_blank" rel="noopener noreferrer">Consumer App</a>
+        <a href="https://b3trsurv.ai.studio/business" target="_blank" rel="noopener noreferrer">Enterprise Portal</a>
+        <a href="#whitepaper" data-tab-link="whitepaper">Whitepaper</a>
+        <a href="mailto:b3tr.surv.official@gmail.com">b3tr.surv.official@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const VALID_TABS = ['general', 'use-case', 'how-it-works', 'roadmap', 'whitepaper', 'contact'];
+      const EMAIL = 'b3tr.surv.official@gmail.com';
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      // 1. Hash-routed Tab Navigation
+      function activateTab(tabId, updateHash) {
+        if (!VALID_TABS.includes(tabId)) tabId = 'general';
+
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('active', panel.id === tabId);
+        });
+
+        document.querySelectorAll('[data-tab-link]').forEach((link) => {
+          if (link.classList.contains('nav-tab')) {
+            link.classList.toggle('active', link.getAttribute('data-tab-link') === tabId);
+          }
+        });
+
+        if (updateHash && window.location.hash !== '#' + tabId) {
+          history.replaceState(null, '', '#' + tabId);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-tab-link]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = el.getAttribute('data-tab-link');
+          activateTab(target, true);
+        });
+      });
+
+      function syncFromHash() {
+        const raw = (window.location.hash || '').replace('#', '');
+        if (raw.startsWith('wp-')) {
+          activateTab('whitepaper', false);
+          setTimeout(() => {
+            const target = document.getElementById(raw);
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          }, 60);
+          return;
+        }
+        activateTab(VALID_TABS.includes(raw) ? raw : 'general', false);
+      }
+
+      window.addEventListener('hashchange', syncFromHash);
+      syncFromHash();
+
+      // 2. Use Case 3-Way Switcher
+      document.querySelectorAll('[data-seg="uc"]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-target');
+          document.querySelectorAll('[data-seg="uc"]').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('#use-case .sub-panel').forEach((p) => {
+            p.classList.toggle('active', p.id === targetId);
+          });
+        });
+      });
+
+      // 3. How It Works Dual-Track Explorer
+      const FLOW_DATA = {
+        experience: {
+          label: 'Participant & Brand Experience',
+          steps: [
+            {
+              title: 'Biometric Sign-In',
+              short: 'One-tap fingerprint or Face ID session start.',
+              detailTitle: 'Hardware Passkey Onboarding in Under 5 Seconds',
+              detailBody: 'Participants open b3trsurv on their phone and authenticate with their device\'s native fingerprint or Face ID. There are no passwords to create, no apps to install, and no seed phrases—yet every session is cryptographically bound to a real physical device.'
+            },
+            {
+              title: 'Verified Study Match',
+              short: 'Complete an active brand or partner survey.',
+              detailTitle: 'Clear Payouts & Fast Mobile Surveys',
+              detailBody: 'Users browse curated 2–5 minute surveys sourced from direct enterprise clients and top supply partners. Exact payout values and estimated durations are shown upfront before starting.'
+            },
+            {
+              title: 'Integrity Proofing',
+              short: 'Response is validated and sealed automatically.',
+              detailTitle: 'Automatic Quality & Authenticity Verification',
+              detailBody: 'As soon as a survey finishes, b3trsurv validates completion authenticity, strips out duplicate or automated attempts, and attaches a tamper-evident verification record to the enterprise study.'
+            },
+            {
+              title: 'Instant Settlement',
+              short: 'Reward credits immediately; dataset updates.',
+              detailTitle: 'Real-Time Rewards & Boardroom-Ready Data',
+              detailBody: 'Participants unlock instant cash-out straight from their verified session, while enterprise buyers see verified completion metrics and downloadable datasets update in real time inside the Business Portal.'
+            }
+          ]
+        },
+        engine: {
+          label: 'Under-the-Hood Verification Engine',
+          steps: [
+            {
+              title: 'WebAuthn Passkey',
+              short: 'Device enclave issues signed Bearer session.',
+              detailTitle: 'Cryptographic Device Attestation & Session Binding',
+              detailBody: 'WebAuthn passkeys anchor user identity to the mobile hardware enclave. Protected endpoints such as POST /api/cashout enforce strict Bearer session validation (returning HTTP 401 when missing or invalid) with zero demo fallbacks.'
+            },
+            {
+              title: 'HMAC Webhooks',
+              short: 'Signed callbacks verify external completions.',
+              detailTitle: 'Production-Hardened Supply Partner Callbacks',
+              detailBody: 'External partner completions from PureSpectrum and Cint arrive via HMAC-SHA256 verified webhooks. Production mode enforces strict signature checking, suppresses test signing helpers, and applies per-IP rate limiting.'
+            },
+            {
+              title: 'Mutex & SHA-256',
+              short: 'Keyed locks prevent race conditions; hash seals proof.',
+              detailTitle: 'Concurrency Safety & Deterministic Provenance',
+              detailBody: 'Per-user KeyedMutex locks eliminate double-payout race conditions across concurrent submissions. Accepted payloads are stored off-chain for BigQuery analytics while a privacy-preserving SHA-256 digest is prepared for on-chain provenance.'
+            },
+            {
+              title: 'Pluggable Adapter',
+              short: 'Single core routes to Base, Polygon, Sui, or Stellar.',
+              detailTitle: 'Chain-Agnostic Provenance & Sponsored Settlement',
+              detailBody: 'The unified chain router defaults safely to mock mode until activated, then dispatches provenance proofs and gasless micropayments across pluggable adapters—including Base Sepolia (B3trSurvProvenance.sol), Polygon, Arbitrum, Sui sponsored transactions, and Stellar.'
+            }
+          ]
+        }
+      };
+
+      let activeTrack = 'experience';
+      let activeStep = 0;
+
+      function renderFlow() {
+        const trackObj = FLOW_DATA[activeTrack];
+        const stepButtons = document.querySelectorAll('#flow-steps-container .flow-step');
+        stepButtons.forEach((btn, idx) => {
+          const item = trackObj.steps[idx];
+          btn.classList.toggle('active', idx === activeStep);
+          btn.querySelector('.step-title').textContent = item.title;
+          btn.querySelector('.step-short').textContent = item.short;
+        });
+
+        const current = trackObj.steps[activeStep];
+        document.getElementById('detail-tag').textContent = 'Step 0' + (activeStep + 1) + ' \u2022 ' + trackObj.label;
+        document.getElementById('detail-title').textContent = current.detailTitle;
+        document.getElementById('detail-body').textContent = current.detailBody;
+      }
+
+      document.querySelectorAll('[data-track]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTrack = btn.getAttribute('data-track');
+          document.querySelectorAll('[data-track]').forEach((b) => {
+            const isAct = b === btn;
+            b.classList.toggle('active', isAct);
+            b.setAttribute('aria-selected', String(isAct));
+          });
+          renderFlow();
+        });
+      });
+
+      document.querySelectorAll('#flow-steps-container .flow-step').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStep = Number(btn.getAttribute('data-step'));
+          renderFlow();
+        });
+      });
+      renderFlow();
+
+      // 4. Whitepaper Print & Smooth TOC
+      document.getElementById('print-wp-btn').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.querySelectorAll('.wp-toc-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const id = link.getAttribute('href').replace('#', '');
+          const el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+          const mobileDetails = document.querySelector('.mobile-toc-details');
+          if (mobileDetails) mobileDetails.removeAttribute('open');
+        });
+      });
+
+      // 5. Contact Copy & Composer
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Please copy manually: ' + EMAIL);
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        copyText(EMAIL, 'Copied ' + EMAIL);
+      });
+
+      function buildInquiry() {
+        const name = (document.getElementById('c-name').value || '').trim() || 'Interested Partner';
+        const org = (document.getElementById('c-org').value || '').trim();
+        const topic = document.getElementById('c-topic').value;
+        const msg = (document.getElementById('c-msg').value || '').trim();
+        const subject = '[b3trsurv] ' + topic + (org ? ' — ' + org : '');
+        const body =
+          'Name: ' + name + '\n' +
+          (org ? 'Organization: ' + org + '\n' : '') +
+          'Topic: ' + topic + '\n\n' +
+          (msg || '(Write your message here)');
+        return { subject, body };
+      }
+
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const { subject, body } = buildInquiry();
+        const mailtoUrl = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        window.location.href = mailtoUrl;
+        showToast('Opening your email app...');
+      });
+
+      document.getElementById('copy-inquiry-btn').addEventListener('click', () => {
+        const { subject, body } = buildInquiry();
+        const fullText = 'To: ' + EMAIL + '\nSubject: ' + subject + '\n\n' + body;
+        copyText(fullText, 'Inquiry copied to clipboard');
+      });
+    })();
+  </script>
+</body>
+</html>

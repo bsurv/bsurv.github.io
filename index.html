@@ -1144,7 +1144,7 @@
             <h3>Pluggable provenance &amp; enterprise supply webhooks</h3>
             <p>b3trsurv separates core application logic from network-specific settlement through a single-core pluggable adapter architecture—making it seamless to anchor survey provenance and route verified demand.</p>
             <ul class="check-list">
-              <li><span class="check-icon">&#10003;</span><span><strong>PureSpectrum &amp; Cint ready:</strong> Production-hardened HMAC-SHA256 webhook verification with replay and oracle protections.</span></li>
+              <li><span class="check-icon">&#10003;</span><span><strong>PureSpectrum &amp; Cint ready:</strong> Production-hardened HMAC-SHA256 webhook verification with production signing-oracle protection.</span></li>
               <li><span class="check-icon">&#10003;</span><span><strong>Pluggable chain adapters:</strong> Standardized interface supporting Base Sepolia/Mainnet, Polygon, Arbitrum, Sui sponsored proofs, and Stellar settlement.</span></li>
               <li><span class="check-icon">&#10003;</span><span><strong>Sponsored gasless UX:</strong> Strict Move target allowlists, per-user rate limits, and fee-bump caps keep user transactions completely invisible.</span></li>
               <li><span class="check-icon">&#10003;</span><span><strong>Safe mock-by-default runtime:</strong> Automated dry-run guards prevent unintended live settlement until environment credentials are explicitly activated.</span></li>
@@ -1367,7 +1367,7 @@
               To preserve respondent privacy while maintaining enterprise auditability, b3trsurv cleanly separates raw survey payloads from immutable verification proofs:
             </p>
             <p>
-              <strong>Off-Chain Analytical Layer:</strong> Structured survey responses, campaign metadata, and enterprise reports live in secure cloud infrastructure (Google Cloud Run &amp; BigQuery), keeping personally identifiable information out of public ledgers and enabling rapid SQL/BI analytics.
+              <strong>Off-Chain Analytical Layer:</strong> Structured survey responses, campaign metadata, and enterprise reports are architected for Google Cloud Run and BigQuery, keeping personally identifiable information out of public ledgers and enabling rapid SQL/BI analytics.
             </p>
             <p>
               <strong>On-Chain Provenance &amp; Settlement Layer:</strong> Each validated completion generates a deterministic SHA-256 digest anchored through a pluggable chain adapter layer (beginning with <code>B3trSurvProvenance.sol</code> on Base Sepolia and expanding across Polygon, Arbitrum, Sui, and Stellar). Enterprises can independently verify that a dataset's completion count and timestamps have never been altered.
@@ -1418,7 +1418,7 @@
       <div class="contact-grid">
         <div class="card">
           <h3>Direct Contact Hub</h3>
-          <p>All inquiries go directly to the founder and core team.</p>
+          <p>All inquiries go directly to the founder.</p>
 
           <div class="email-pill">
             <code id="official-email">b3tr.surv.official@gmail.com</code>
@@ -1590,7 +1590,7 @@
               title: 'Verified Study Match',
               short: 'Complete an active brand or partner survey.',
               detailTitle: 'Clear Payouts & Fast Mobile Surveys',
-              detailBody: 'Users browse curated 2–5 minute surveys sourced from direct enterprise clients and top supply partners. Exact payout values and estimated durations are shown upfront before starting.'
+              detailBody: 'Users browse curated surveys sourced from direct enterprise clients and supply partners (simulated in the public demo). Exact payout values and estimated durations are shown upfront before starting.'
             },
             {
               title: 'Integrity Proofing',
@@ -1625,7 +1625,7 @@
               title: 'Mutex & SHA-256',
               short: 'Keyed locks prevent race conditions; hash seals proof.',
               detailTitle: 'Concurrency Safety & Deterministic Provenance',
-              detailBody: 'Per-user KeyedMutex locks eliminate double-payout race conditions across concurrent submissions. Accepted payloads are stored off-chain for BigQuery analytics while a privacy-preserving SHA-256 digest is prepared for on-chain provenance.'
+              detailBody: 'Per-user KeyedMutex locks eliminate double-payout race conditions across concurrent submissions. Accepted payloads are architected for off-chain BigQuery analytics while a privacy-preserving SHA-256 digest is prepared for on-chain provenance.'
             },
             {
               title: 'Pluggable Adapter',
